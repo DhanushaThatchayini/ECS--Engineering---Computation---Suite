@@ -1,0 +1,14 @@
+.vs/
+x64/
+ECS/x64/
+
+Debug/
+Release/
+
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.user
+
+history.txt

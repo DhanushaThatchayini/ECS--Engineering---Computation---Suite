@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ECS/ECS.vcxproj" Id="4b0e8a09-e4c6-4a17-8a5f-fea536f365a4" />
+</Solution>
