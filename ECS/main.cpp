@@ -1,4 +1,5 @@
 #include "Calculator.h"
+#include "PhysicsCalculator.h"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -34,10 +35,11 @@ void saveToFile(const std::string& text)
 int main()
 {
     Calculator calc;
+    PhysicsCalculator physics;
     std::vector<std::string> history;
 
     // Load previous history
-   std::ifstream file("history.txt");
+    std::ifstream file("history.txt");
     std::string line;
 
     if (file.is_open())
@@ -55,6 +57,8 @@ int main()
     while (true)
     {
         std::cout << "\n===== ECS (Engineering Computation Suite) =====\n";
+
+        std::cout << "\n--- Calculator ---\n";
         std::cout << "1. Add\n";
         std::cout << "2. Subtract\n";
         std::cout << "3. Multiply\n";
@@ -66,26 +70,35 @@ int main()
         std::cout << "9. Factorial\n";
         std::cout << "10. GCD\n";
         std::cout << "11. LCM\n";
-        std::cout << "12. Exit\n";
-        std::cout << "13. Show History\n";
+
+        std::cout << "\n--- Physics ---\n";
+        std::cout << "12. Velocity\n";
+        std::cout << "13. Acceleration\n";
+        std::cout << "14. Force\n";
+        std::cout << "15. Momentum\n";
+        std::cout << "16. Kinetic Energy\n";
+        std::cout << "17. Potential Energy\n";
+        std::cout << "18. Voltage\n";
+        std::cout << "19. Current\n";
+        std::cout << "20. Resistance\n";
+
+        std::cout << "\n--- Utility ---\n";
+        std::cout << "21. Show History\n";
+        std::cout << "22. Exit ECS\n";
+
+        double result = 0;
+        std::string entry;
 
         std::cout << "Enter choice: ";
         std::cin >> choice;
 
-        if (choice == 12)
+        if (std::cin.fail())
         {
-            std::cout << "Exiting ECS...\n";
-            break;
-        }
-
-        if (choice < 1 || choice > 13)
-        {
-            std::cout << "Invalid choice!\n";
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+            std::cout << "Invalid input!\n";
             continue;
         }
-
-        double result = 0;
-        std::string entry;
 
         switch (choice)
         {
@@ -302,21 +315,195 @@ int main()
             saveToFile(entry);
             break;
         }
+        case 12:
+        {
+            double d, t;
+            std::cout << "Enter distance and time (m s): ";
+            std::cin >> d >> t;
 
-        case 13:
-            std::cout << "\n===== HISTORY =====\n";
-            if (history.empty())
-            {
-                std::cout << "No history available\n";
-            }
-            else
-            {
-                for (auto& h : history)
-                    std::cout << h << std::endl;
-            }
+            result = physics.calculateVelocity(d, t);
+
+            entry = "[Physics] Velocity: " + formatNumber(d) + " / " +
+                formatNumber(t) + " = " + formatNumber(result) + " m/s";
+
+
+            history.push_back(entry);
+            saveToFile(entry);
+
+            std::cout << "Velocity = " << result << "\n";
             break;
         }
-    }
 
+        case 13:
+        {
+            double u, v, t;
+            std::cout << "Enter initial velocity, final velocity, time (u v t): ";
+            std::cin >> u >> v >> t;
+
+            result = physics.calculateAcceleration(u, v, t);
+
+            entry = "[Physics] Acceleration: (" +
+                formatNumber(v) + " - " + formatNumber(u) +
+                ") / " + formatNumber(t) + " = " +
+                formatNumber(result) + " m/s^2";
+
+
+            history.push_back(entry);
+            saveToFile(entry);
+
+            std::cout << "Acceleration = " << result << "\n";
+            break;
+        }
+
+        case 14:
+        {
+            double m, acc;
+            std::cout << "Enter mass and acceleration (kg m/s^2): ";
+            std::cin >> m >> acc;
+
+            result = physics.calculateForce(m, acc);
+
+            entry = "[Physics] Force: " + formatNumber(m) +
+                " * " + formatNumber(acc) +
+                " = " + formatNumber(result) + " N";
+
+
+
+            history.push_back(entry);
+            saveToFile(entry);
+
+            std::cout << "Force = " << result << "\n";
+            break;
+        }
+
+        case 15:
+        {
+            double m, v;
+            std::cout << "Enter mass and velocity (kg m/s): ";
+            std::cin >> m >> v;
+
+            result = physics.calculateMomentum(m, v);
+
+            entry = "[Physics] Momentum: " + formatNumber(m) +
+                " * " + formatNumber(v) +
+                " = " + formatNumber(result);
+
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "Momentum = " << result << "\n";
+
+            break;
+        }
+
+        case 16:
+        {
+            double m, v;
+            std::cout << "Enter mass and velocity (kg m/s): ";
+            std::cin >> m >> v;
+
+            result = physics.calculateKineticEnergy(m, v);
+
+            entry = "[Physics] KE: " + formatNumber(result) + " J";
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "KE = " << result << "\n";
+            break;
+        }
+        case 17:
+        {
+            double m, g, h;
+            std::cout << "Enter mass, gravity, height (kg m/s^2 m): ";
+            std::cin >> m >> g >> h;
+
+            result = physics.calculatePotentialEnergy(m, g, h);
+
+            entry = "[Physics] PE: " + formatNumber(m) +
+                " * " + formatNumber(g) +
+                " * " + formatNumber(h) +
+                " = " + formatNumber(result) + " J";
+
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "PE = " << result << "\n";
+            break;
+        }
+
+        case 18:
+        {
+            double i, r;
+            std::cout << "Enter current and resistance (A Ohm): ";
+            std::cin >> i >> r;
+
+            result = physics.calculateVoltage(i, r);
+
+            entry = "[Physics] V = " + formatNumber(result) + " V";
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "Voltage = " << result << "\n";
+            break;
+        }
+
+        case 19:
+        {
+            double v, r;
+            std::cout << "Enter voltage and resistance (V Ohm): ";
+            std::cin >> v >> r;
+
+            result = physics.calculateCurrent(v, r);
+
+            entry = "[Physics] I = " + formatNumber(result) + " A";
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "Current = " << result << "\n";
+            break;
+        }
+
+        case 20:
+        {
+            double v, i;
+            std::cout << "Enter voltage and current (V A): ";
+            std::cin >> v >> i;
+
+            result = physics.calculateResistance(v, i);
+
+            entry = "[Physics] R = " + formatNumber(result) + " Ohm";
+
+            history.push_back(entry);
+            saveToFile(entry);
+            std::cout << "Resistance = " << result << "\n";
+            break;
+        }
+
+        case 21:
+        {
+            std::cout << "\n===== HISTORY =====\n";
+            std::cout << "Total records: " << history.size() << "\n";
+
+            for (size_t i = 0; i < history.size(); i++)
+            {
+                std::cout << i + 1 << ". " << history[i] << "\n";
+            }
+
+            break;
+        }
+
+        case 22:
+        {
+            std::cout << "Exiting ECS...\n";
+            return 0;
+        }
+        default:
+            std::cout << "Invalid choice!\n";
+            break;
+        }
+
+
+    }
     return 0;
+
 }
